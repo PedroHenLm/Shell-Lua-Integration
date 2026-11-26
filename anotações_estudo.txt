@@ -1,0 +1,6 @@
+ou tenta integrar lua com bash ou qualquer terminal no geral com esse codigo:
+  o lua tem duas bibliotecas nativas que ajudam nessa integração (os e io)
+
+  os --> Dispara um comando e espera ele retornar algo ele, usar o os.execute faz com que ele execute o comando porem ele não lê o texto em tela ele retorna apenas se o comando funcionou (true/nill) e um codigo de saida numerico(sendo 0 pra sucesso oq é esquisito geralmente é 1)
+
+  io.popen(comando) --> Vai ser um pipe entre o script Lua e o terminal. E serve para traduzir o que o terminal escrevcer em algo que o lua consiga ver e guardar numa variavel, tipo se eu usar ls e retornar a lista de arquivos eu consigo guardar isso numa variavel
