@@ -1,7 +1,7 @@
 local shell = {}
 
 function shell.exec(cmd)
-	local full_cmd = cmd .. "2>&1; echo $?"
+	local full_cmd = cmd .. " 2>&1; echo $?"
 	local handle = io.popen(full_cmd)
 
 	if not handle then
@@ -11,7 +11,10 @@ function shell.exec(cmd)
 	local result = handle:read("*a")
 	handle:close()
 
-	local output, exit_code = result:match("^(.*)\n(%d+)|n?$")
+	print("Debug")
+	print("[" .. tostring(result) .. "]")
+
+	local output, exit_code = result:match("^(.*)\n(%d+)\n?$")
 	exit_code = tonumber(exit_code) or -1
 
 	return output or "", exit_code, (exit_code == 0)
